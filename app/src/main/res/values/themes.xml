@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Custom style for card views / containers as required by rubric ("Al menos un estilo propio en themes.xml, usado en dos o más pantallas") -->
+    <style name="Widget.AppPlantas.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/fondo_tarjeta</item>
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardElevation">4dp</item>
+    </style>
+
+    <style name="Theme.AppPlantas" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primario</item>
+        <item name="colorPrimaryVariant">@color/primario_variante</item>
+        <item name="colorOnPrimary">@color/primario_texto</item>
+        <item name="colorSecondary">@color/secundario</item>
+        <item name="android:windowBackground">@color/fondo_app</item>
+    </style>
+</resources>

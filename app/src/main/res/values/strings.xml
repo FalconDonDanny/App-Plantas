@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">PlantaCare</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Bienvenido a PlantaCare</string>
+    <string name="hint_correo">Correo electrónico</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_ir_registro">¿No tienes cuenta? Regístrate</string>
+    <string name="logo_desc">Logo de la aplicación PlantaCare</string>
+
+    <!-- Register Screen -->
+    <string name="register_title">Registro de Usuario</string>
+    <string name="hint_nombre">Nombre completo</string>
+    <string name="hint_correo_reg">Correo electrónico</string>
+    <string name="hint_password_reg">Contraseña</string>
+    <string name="hint_confirm_password">Repetir contraseña</string>
+    <string name="question_experiencia">¿Cuál es tu nivel de experiencia cuidando plantas?</string>
+    <string name="radio_principiante">Principiante</string>
+    <string name="radio_intermedio">Intermedio</string>
+    <string name="radio_experto">Experto</string>
+    <string name="terminos_text">Acepto los términos y condiciones de uso</string>
+    <string name="btn_registrar">Registrarse</string>
+
+    <!-- List Screen -->
+    <string name="list_title">Mis Plantas</string>
+    <string name="btn_agregar_planta">Agregar</string>
+    <string name="btn_ir_ia">Asistente IA</string>
+    <string name="planta_1_nombre">Monstera Deliciosa</string>
+    <string name="planta_1_desc">Riego cada 7 días. Luz indirecta.</string>
+    <string name="planta_2_nombre">Suculenta Echeveria</string>
+    <string name="planta_2_desc">Riego cada 14 días. Sol directo.</string>
+    <string name="planta_3_nombre">Helecho de Boston</string>
+    <string name="planta_3_desc">Riego cada 3 días. Humedad alta.</string>
+
+    <!-- Add Screen -->
+    <string name="add_title">Agregar Nueva Planta</string>
+    <string name="hint_nombre_planta">Nombre de la planta</string>
+    <string name="hint_frecuencia_riego">Frecuencia de riego (ej. Cada 7 días)</string>
+    <string name="hint_ubicacion">Ubicación (ej. Sala, Balcón)</string>
+    <string name="btn_guardar_planta">Guardar Planta</string>
+
+    <!-- Detail Screen -->
+    <string name="detail_title">Detalle de Planta</string>
+    <string name="detalle_nombre">Monstera Deliciosa</string>
+    <string name="detalle_info">Planta tropical de interior. Requiere luz brillante indirecta y riego moderado cuando la capa superior de tierra esté seca.</string>
+    <string name="btn_editar">Editar</string>
+    <string name="btn_eliminar">Eliminar</string>
+    <string name="btn_marcar">Marcar Riego</string>
+
+    <!-- IA Screen -->
+    <string name="ia_title">Asistente Virtual IA</string>
+    <string name="hint_consulta_ia">Pregúntale algo a la IA sobre tus plantas...</string>
+    <string name="btn_preguntar_ia">Consultar IA</string>
+    <string name="txt_respuesta_default">Aquí aparecerá el consejo de nuestra IA experta en botánica sobre cómo cuidar mejor tus plantas y solucionar problemas de plagas o riego.</string>
+
+    <!-- Common -->
+    <string name="btn_volver">Volver</string>
+</resources>

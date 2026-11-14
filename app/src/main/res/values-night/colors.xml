@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primario">#81C784</color>
+    <color name="primario_variante">#A5D6A7</color>
+    <color name="primario_texto">#003300</color>
+    <color name="secundario">#4CAF50</color>
+    <color name="fondo_app">#121212</color>
+    <color name="fondo_tarjeta">#2C2C2C</color>
+    <color name="texto_primario">#FFFFFF</color>
+    <color name="texto_secundario">#CFD8DC</color>
+    <color name="boton_color">#4CAF50</color>
+    <color name="boton_texto">#FFFFFF</color>
+</resources>

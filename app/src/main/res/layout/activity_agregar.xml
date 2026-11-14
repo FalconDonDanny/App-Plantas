@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fondo_app">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarAgregar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/primario"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
+        app:title="@string/add_title"
+        app:titleTextColor="@color/primario_texto" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.cardview.widget.CardView
+                style="@style/Widget.AppPlantas.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <EditText
+                        android:id="@+id/edtNombrePlanta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_nombre_planta"
+                        android:inputType="text"
+                        android:minHeight="48dp"
+                        android:layout_marginBottom="16dp"
+                        android:autofillHints="name" />
+
+                    <EditText
+                        android:id="@+id/edtFrecuenciaRiego"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_frecuencia_riego"
+                        android:inputType="text"
+                        android:minHeight="48dp"
+                        android:layout_marginBottom="16dp"
+                        android:autofillHints="none" />
+
+                    <EditText
+                        android:id="@+id/edtUbicacion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_ubicacion"
+                        android:inputType="text"
+                        android:minHeight="48dp"
+                        android:layout_marginBottom="24dp"
+                        android:autofillHints="postalAddress" />
+
+                    <Button
+                        android:id="@+id/btnGuardarPlanta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/btn_guardar_planta"
+                        android:backgroundTint="@color/boton_color"
+                        android:textColor="@color/boton_texto"
+                        android:minHeight="48dp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <Button
+                        android:id="@+id/btnCancelarAgregar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/btn_volver"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:textColor="@color/primario"
+                        android:minHeight="48dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

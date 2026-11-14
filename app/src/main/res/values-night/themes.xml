@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.AppPlantas" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primario</item>
+        <item name="colorPrimaryVariant">@color/primario_variante</item>
+        <item name="colorOnPrimary">@color/primario_texto</item>
+        <item name="colorSecondary">@color/secundario</item>
+        <item name="android:windowBackground">@color/fondo_app</item>
+    </style>
+</resources>
