@@ -16,7 +16,7 @@ class LoginActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         auth = FirebaseAuth.getInstance()
-        // Check if user is signed in (session persistence)
+        // If user session is already open (currentUser != null), go directly to Lista
         if (auth.currentUser != null) {
             val intent = Intent(this, ListaActivity::class.java)
             startActivity(intent)
@@ -62,6 +62,7 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            // Firebase authentication check
             auth.signInWithEmailAndPassword(correo, password)
                 .addOnCompleteListener(this) { task ->
                     if (task.isSuccessful) {
@@ -70,11 +71,9 @@ class LoginActivity : AppCompatActivity() {
                         startActivity(intent)
                         finish()
                     } else {
-                        // Fallback to demo navigation for offline convenience if Firebase is uninitialized
-                        Toast.makeText(this, "Acceso concedido (Modo Demo)", Toast.LENGTH_SHORT).show()
-                        val intent = Intent(this, ListaActivity::class.java)
-                        startActivity(intent)
-                        finish()
+                        // Incorrect password or auth failure: show Toast and stay on Login
+                        Toast.makeText(this, "Error: Credenciales incorrectas o usuario no registrado.", Toast.LENGTH_LONG).show()
+                        edtPassword.requestFocus()
                     }
                 }
         }

@@ -6,6 +6,7 @@ import android.util.Patterns
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 
 class RegistroActivity : AppCompatActivity() {
 
@@ -43,25 +44,25 @@ class RegistroActivity : AppCompatActivity() {
 
             // Validations per Session 4 rubric
             if (nombre.isEmpty()) {
-                Toast.makeText(this, "El nombre no puede estar vacío", Toast.LENGTH_SHORT).show()
+                edtNombre.error = "El nombre no puede estar vacío"
                 edtNombre.requestFocus()
                 return@setOnClickListener
             }
 
             if (correo.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
-                Toast.makeText(this, "Ingrese un correo válido", Toast.LENGTH_SHORT).show()
+                edtCorreoReg.error = "Ingrese un correo válido"
                 edtCorreoReg.requestFocus()
                 return@setOnClickListener
             }
 
             if (pass1.length < 6) {
-                Toast.makeText(this, "La contraseña debe tener al menos 6 caracteres", Toast.LENGTH_SHORT).show()
+                edtPasswordReg.error = "La contraseña debe tener al menos 6 caracteres"
                 edtPasswordReg.requestFocus()
                 return@setOnClickListener
             }
 
             if (pass1 != pass2) {
-                Toast.makeText(this, "Las contraseñas no coinciden", Toast.LENGTH_SHORT).show()
+                edtConfirmPassword.error = "Las contraseñas no coinciden"
                 edtConfirmPassword.requestFocus()
                 return@setOnClickListener
             }
@@ -79,6 +80,7 @@ class RegistroActivity : AppCompatActivity() {
                 "No especificado"
             }
 
+            // Firebase user creation only after validation
             auth.createUserWithEmailAndPassword(correo, pass1)
                 .addOnCompleteListener(this) { task ->
                     if (task.isSuccessful) {
@@ -87,10 +89,13 @@ class RegistroActivity : AppCompatActivity() {
                         startActivity(intent)
                         finish()
                     } else {
-                        Toast.makeText(this, "Registro exitoso (Modo Demo) | Experiencia: $experiencia", Toast.LENGTH_LONG).show()
-                        val intent = Intent(this, ListaActivity::class.java)
-                        startActivity(intent)
-                        finish()
+                        val exception = task.exception
+                        if (exception is FirebaseAuthUserCollisionException) {
+                            edtCorreoReg.error = "El correo ya está registrado"
+                            edtCorreoReg.requestFocus()
+                        } else {
+                            Toast.makeText(this, "Error en registro: ${exception?.localizedMessage ?: "Desconocido"}", Toast.LENGTH_LONG).show()
+                        }
                     }
                 }
         }
