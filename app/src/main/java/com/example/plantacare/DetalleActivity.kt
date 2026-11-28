@@ -19,14 +19,13 @@ class DetalleActivity : AppCompatActivity() {
         val btnEliminar = findViewById<Button>(R.id.btnEliminar)
         val btnVolverLista = findViewById<Button>(R.id.btnVolverLista)
 
-        // Receive data via Intent using getStringExtra and getIntExtra
+        // Receive data via Intent using getStringExtra and getIntExtra matching teacher's table model
         val nombre = intent.getStringExtra("NOMBRE_PLANTA") ?: "Monstera Deliciosa"
-        val desc = intent.getStringExtra("DESC_PLANTA") ?: "Planta tropical de interior."
-        val ubicacion = intent.getStringExtra("UBICACION_PLANTA") ?: "Sala"
+        val especie = intent.getStringExtra("ESPECIE_PLANTA") ?: "Monstera deliciosa"
         val riegos = intent.getIntExtra("RIEGOS_PLANTA", 0)
 
         txtDetalleNombre.text = nombre
-        txtDetalleInfo.text = "$desc\nUbicación: $ubicacion\nTotal de Riegos Realizados: $riegos"
+        txtDetalleInfo.text = "Especie: $especie\nTotal de Riegos: $riegos\nEstado: Planta saludable y en óptimas condiciones de cuidado."
 
         btnMarcar.setOnClickListener {
             Toast.makeText(this, "¡Planta marcada como regada hoy!", Toast.LENGTH_SHORT).show()

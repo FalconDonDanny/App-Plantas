@@ -4,7 +4,6 @@ import java.io.Serializable
 
 data class Planta(
     val nombre: String,
-    val descripcion: String,
-    val ubicacion: String,
-    var riegosRealizados: Int
+    val especie: String,
+    var riegos: Int
 ) : Serializable

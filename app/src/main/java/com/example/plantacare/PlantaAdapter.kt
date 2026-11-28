@@ -15,7 +15,7 @@ class PlantaAdapter(
 
     class PlantaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val txtNombre: TextView = view.findViewById(R.id.txtItemNombre)
-        val txtDesc: TextView = view.findViewById(R.id.txtItemDesc)
+        val txtEspecie: TextView = view.findViewById(R.id.txtItemEspecie)
         val txtRiegos: TextView = view.findViewById(R.id.txtItemRiegos)
         val btnIncrementar: Button = view.findViewById(R.id.btnIncrementarRiego)
     }
@@ -29,13 +29,13 @@ class PlantaAdapter(
     override fun onBindViewHolder(holder: PlantaViewHolder, position: Int) {
         val planta = listaPlantas[position]
         holder.txtNombre.text = planta.nombre
-        holder.txtDesc.text = planta.descripcion
-        holder.txtRiegos.text = "Riegos realizados: ${planta.riegosRealizados}"
+        holder.txtEspecie.text = "Especie: ${planta.especie}"
+        holder.txtRiegos.text = "Riegos: ${planta.riegos}"
 
-        // Button click changes the numeric data (+1)
+        // Button click changes numeric data (+1 al regar)
         holder.btnIncrementar.setOnClickListener {
-            planta.riegosRealizados++
-            holder.txtRiegos.text = "Riegos realizados: ${planta.riegosRealizados}"
+            planta.riegos++
+            holder.txtRiegos.text = "Riegos: ${planta.riegos}"
             onIncrement(planta, holder.adapterPosition)
         }
 

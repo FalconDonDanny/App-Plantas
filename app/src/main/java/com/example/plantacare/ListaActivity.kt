@@ -37,13 +37,13 @@ class ListaActivity : AppCompatActivity() {
             finish()
         }
 
-        // 5 coherent sample records with numeric var (riegosRealizados)
+        // 5 coherent sample records following teacher's suggested model: nombre, especie, riegos
         val listaPlantas = mutableListOf(
-            Planta("Monstera Deliciosa", "Planta tropical de interior. Luz indirecta.", "Sala principal", 3),
-            Planta("Suculenta Echeveria", "Requiere sol directo y poco riego.", "Balcón", 1),
-            Planta("Helecho de Boston", "Alta humedad y sombra parcial.", "Baño", 5),
-            Planta("Ficus Lyrata", "Luz brillante y riego moderado.", "Living", 2),
-            Planta("Cactus San Pedro", "Sol pleno y riego escaso cada 20 días.", "Terraza", 0)
+            Planta("Monstera Deliciosa", "Monstera deliciosa", 3),
+            Planta("Suculenta Echeveria", "Echeveria elegans", 1),
+            Planta("Helecho de Boston", "Nephrolepis exaltata", 5),
+            Planta("Ficus Lyrata", "Ficus lyrata", 2),
+            Planta("Cactus San Pedro", "Echinopsis pachanoi", 0)
         )
 
         rcvPlantas.layoutManager = LinearLayoutManager(this)
@@ -52,14 +52,13 @@ class ListaActivity : AppCompatActivity() {
             onClick = { planta ->
                 val intent = Intent(this, DetalleActivity::class.java).apply {
                     putExtra("NOMBRE_PLANTA", planta.nombre)
-                    putExtra("DESC_PLANTA", planta.descripcion)
-                    putExtra("UBICACION_PLANTA", planta.ubicacion)
-                    putExtra("RIEGOS_PLANTA", planta.riegosRealizados)
+                    putExtra("ESPECIE_PLANTA", planta.especie)
+                    putExtra("RIEGOS_PLANTA", planta.riegos)
                 }
                 startActivity(intent)
             },
             onIncrement = { planta, _ ->
-                Toast.makeText(this, "¡Riego incrementado para ${planta.nombre} (Total: ${planta.riegosRealizados})!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "¡Regado! Riegos totales de ${planta.nombre}: ${planta.riegos}", Toast.LENGTH_SHORT).show()
             }
         )
     }

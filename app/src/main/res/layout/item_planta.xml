@@ -20,13 +20,14 @@
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="@color/texto_primario"
-            android:layout_marginBottom="4dp"/>
+            android:layout_marginBottom="2dp"/>
 
         <TextView
-            android:id="@+id/txtItemDesc"
+            android:id="@+id/txtItemEspecie"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="14sp"
+            android:textStyle="italic"
             android:textColor="@color/texto_secundario"
             android:layout_marginBottom="8dp"/>
 
