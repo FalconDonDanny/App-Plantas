@@ -3,6 +3,7 @@ package com.example.plantacare
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -29,7 +30,6 @@ class ListaActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Close session with X button
         btnCerrarSesion.setOnClickListener {
             FirebaseAuth.getInstance().signOut()
             val intent = Intent(this, LoginActivity::class.java)
@@ -37,21 +37,30 @@ class ListaActivity : AppCompatActivity() {
             finish()
         }
 
-        // Dynamic list created via Data Class, Adapter and RecyclerView
-        val listaPlantas = listOf(
-            Planta("Monstera Deliciosa", "Riego cada 7 días. Luz indirecta.", "Cada 7 días"),
-            Planta("Suculenta Echeveria", "Riego cada 14 días. Sol directo.", "Cada 14 días"),
-            Planta("Helecho de Boston", "Riego cada 3 días. Humedad alta.", "Cada 3 días"),
-            Planta("Ficus Lyrata", "Riego cada 10 días. Ubicación luminosa.", "Cada 10 días")
+        // 5 coherent sample records with numeric var (riegosRealizados)
+        val listaPlantas = mutableListOf(
+            Planta("Monstera Deliciosa", "Planta tropical de interior. Luz indirecta.", "Sala principal", 3),
+            Planta("Suculenta Echeveria", "Requiere sol directo y poco riego.", "Balcón", 1),
+            Planta("Helecho de Boston", "Alta humedad y sombra parcial.", "Baño", 5),
+            Planta("Ficus Lyrata", "Luz brillante y riego moderado.", "Living", 2),
+            Planta("Cactus San Pedro", "Sol pleno y riego escaso cada 20 días.", "Terraza", 0)
         )
 
         rcvPlantas.layoutManager = LinearLayoutManager(this)
-        rcvPlantas.adapter = PlantaAdapter(listaPlantas) { planta ->
-            val intent = Intent(this, DetalleActivity::class.java).apply {
-                putExtra("NOMBRE_PLANTA", planta.nombre)
-                putExtra("DESC_PLANTA", "${planta.descripcion} Riego recomendado: ${planta.riego}")
+        rcvPlantas.adapter = PlantaAdapter(
+            listaPlantas,
+            onClick = { planta ->
+                val intent = Intent(this, DetalleActivity::class.java).apply {
+                    putExtra("NOMBRE_PLANTA", planta.nombre)
+                    putExtra("DESC_PLANTA", planta.descripcion)
+                    putExtra("UBICACION_PLANTA", planta.ubicacion)
+                    putExtra("RIEGOS_PLANTA", planta.riegosRealizados)
+                }
+                startActivity(intent)
+            },
+            onIncrement = { planta, _ ->
+                Toast.makeText(this, "¡Riego incrementado para ${planta.nombre} (Total: ${planta.riegosRealizados})!", Toast.LENGTH_SHORT).show()
             }
-            startActivity(intent)
-        }
+        )
     }
 }

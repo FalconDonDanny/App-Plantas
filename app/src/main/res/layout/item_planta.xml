@@ -27,6 +27,34 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="14sp"
-            android:textColor="@color/texto_secundario"/>
+            android:textColor="@color/texto_secundario"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/txtItemRiegos"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/primario"/>
+
+            <Button
+                android:id="@+id/btnIncrementarRiego"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+1 Riego"
+                android:backgroundTint="@color/boton_color"
+                android:textColor="@color/boton_texto"
+                android:minHeight="36dp"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
     </LinearLayout>
 </androidx.cardview.widget.CardView>

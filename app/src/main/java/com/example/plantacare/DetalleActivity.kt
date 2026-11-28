@@ -19,12 +19,14 @@ class DetalleActivity : AppCompatActivity() {
         val btnEliminar = findViewById<Button>(R.id.btnEliminar)
         val btnVolverLista = findViewById<Button>(R.id.btnVolverLista)
 
-        // Get plant data passed from ListaActivity via Intent
+        // Receive data via Intent using getStringExtra and getIntExtra
         val nombre = intent.getStringExtra("NOMBRE_PLANTA") ?: "Monstera Deliciosa"
-        val desc = intent.getStringExtra("DESC_PLANTA") ?: "Planta tropical de interior. Requiere luz brillante indirecta."
+        val desc = intent.getStringExtra("DESC_PLANTA") ?: "Planta tropical de interior."
+        val ubicacion = intent.getStringExtra("UBICACION_PLANTA") ?: "Sala"
+        val riegos = intent.getIntExtra("RIEGOS_PLANTA", 0)
 
         txtDetalleNombre.text = nombre
-        txtDetalleInfo.text = desc
+        txtDetalleInfo.text = "$desc\nUbicación: $ubicacion\nTotal de Riegos Realizados: $riegos"
 
         btnMarcar.setOnClickListener {
             Toast.makeText(this, "¡Planta marcada como regada hoy!", Toast.LENGTH_SHORT).show()
