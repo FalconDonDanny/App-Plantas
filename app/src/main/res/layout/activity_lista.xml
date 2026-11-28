@@ -24,7 +24,8 @@
             android:text="@string/btn_cerrar_sesion"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:textColor="@color/primario_texto"
-            android:minHeight="48dp"/>
+            android:minHeight="48dp"
+            android:onClick="onCerrarSesionClick"/>
     </androidx.appcompat.widget.Toolbar>
 
     <!-- Action Buttons Bar -->
@@ -44,7 +45,8 @@
             android:backgroundTint="@color/boton_color"
             android:textColor="@color/boton_texto"
             android:minHeight="48dp"
-            android:layout_marginEnd="8dp"/>
+            android:layout_marginEnd="8dp"
+            android:onClick="onAgregarPlantaClick"/>
 
         <Button
             android:id="@+id/btnIrIa"
@@ -55,7 +57,8 @@
             android:backgroundTint="@color/secundario"
             android:textColor="@color/boton_texto"
             android:minHeight="48dp"
-            android:layout_marginStart="8dp"/>
+            android:layout_marginStart="8dp"
+            android:onClick="onIrIaClick"/>
     </LinearLayout>
 
     <!-- RecyclerView populated automatically via Adapter -->

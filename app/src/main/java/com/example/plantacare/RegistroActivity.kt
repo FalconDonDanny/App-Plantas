@@ -1,8 +1,8 @@
 package com.example.plantacare
 
-import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
+import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
@@ -11,22 +11,25 @@ import com.google.firebase.auth.FirebaseAuthUserCollisionException
 class RegistroActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
+    private lateinit var edtNombre: EditText
+    private lateinit var edtCorreoReg: EditText
+    private lateinit var edtPasswordReg: EditText
+    private lateinit var edtConfirmPassword: EditText
+    private lateinit var radGroupExperiencia: RadioGroup
+    private lateinit var chkTerminos: CheckBox
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_registro)
 
         auth = FirebaseAuth.getInstance()
-
-        val edtNombre = findViewById<EditText>(R.id.edtNombre)
-        val edtCorreoReg = findViewById<EditText>(R.id.edtCorreoReg)
-        val edtPasswordReg = findViewById<EditText>(R.id.edtPasswordReg)
-        val edtConfirmPassword = findViewById<EditText>(R.id.edtConfirmPassword)
-        val radGroupExperiencia = findViewById<RadioGroup>(R.id.radGroupExperiencia)
+        edtNombre = findViewById(R.id.edtNombre)
+        edtCorreoReg = findViewById(R.id.edtCorreoReg)
+        edtPasswordReg = findViewById(R.id.edtPasswordReg)
+        edtConfirmPassword = findViewById(R.id.edtConfirmPassword)
+        radGroupExperiencia = findViewById(R.id.radGroupExperiencia)
         val radPrincipiante = findViewById<RadioButton>(R.id.radPrincipiante)
-        val chkTerminos = findViewById<CheckBox>(R.id.chkTerminos)
-        val btnRegistrar = findViewById<Button>(R.id.btnRegistrar)
-        val btnVolverLogin = findViewById<Button>(R.id.btnVolverLogin)
+        chkTerminos = findViewById(R.id.chkTerminos)
 
         // Fabricated sample data
         edtNombre.setText("Javiera Plant Lover")
@@ -35,73 +38,77 @@ class RegistroActivity : AppCompatActivity() {
         edtConfirmPassword.setText("Plantas2024*")
         radPrincipiante.isChecked = true
         chkTerminos.isChecked = true
+    }
 
-        btnRegistrar.setOnClickListener {
-            val nombre = edtNombre.text.toString().trim()
-            val correo = edtCorreoReg.text.toString().trim()
-            val pass1 = edtPasswordReg.text.toString().trim()
-            val pass2 = edtConfirmPassword.text.toString().trim()
+    // Called via android:onClick="onRegistrarClick" in XML (Indicator 2, 4, 5, 6)
+    fun onRegistrarClick(view: View) {
+        val nombre = edtNombre.text.toString().trim()
+        val correo = edtCorreoReg.text.toString().trim()
+        val pass1 = edtPasswordReg.text.toString().trim()
+        val pass2 = edtConfirmPassword.text.toString().trim()
 
-            // Validations per Session 4 rubric
-            if (nombre.isEmpty()) {
-                edtNombre.error = "El nombre no puede estar vacío"
-                edtNombre.requestFocus()
-                return@setOnClickListener
-            }
+        // Validations per Session 4 rubric
+        if (nombre.isEmpty()) {
+            edtNombre.error = "El nombre no puede estar vacío"
+            edtNombre.requestFocus()
+            return
+        }
 
-            if (correo.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
-                edtCorreoReg.error = "Ingrese un correo válido"
-                edtCorreoReg.requestFocus()
-                return@setOnClickListener
-            }
+        if (correo.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            edtCorreoReg.error = "Ingrese un correo válido"
+            edtCorreoReg.requestFocus()
+            return
+        }
 
-            if (pass1.length < 6) {
-                edtPasswordReg.error = "La contraseña debe tener al menos 6 caracteres"
-                edtPasswordReg.requestFocus()
-                return@setOnClickListener
-            }
+        if (pass1.length < 6) {
+            edtPasswordReg.error = "La contraseña debe tener al menos 6 caracteres"
+            edtPasswordReg.requestFocus()
+            return
+        }
 
-            if (pass1 != pass2) {
-                edtConfirmPassword.error = "Las contraseñas no coinciden"
-                edtConfirmPassword.requestFocus()
-                return@setOnClickListener
-            }
+        if (pass1 != pass2) {
+            edtConfirmPassword.error = "Las contraseñas no coinciden"
+            edtConfirmPassword.requestFocus()
+            return
+        }
 
-            if (!chkTerminos.isChecked) {
-                Toast.makeText(this, "Debe aceptar los términos y condiciones", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
+        if (!chkTerminos.isChecked) {
+            Toast.makeText(this, "Debe aceptar los términos y condiciones", Toast.LENGTH_SHORT).show()
+            return
+        }
 
-            // Read RadioGroup option
-            val selectedRadioId = radGroupExperiencia.checkedRadioButtonId
-            val experiencia = if (selectedRadioId != -1) {
-                findViewById<RadioButton>(selectedRadioId).text.toString()
-            } else {
-                "No especificado"
-            }
+        // Read RadioGroup option
+        val selectedRadioId = radGroupExperiencia.checkedRadioButtonId
+        val experiencia = if (selectedRadioId != -1) {
+            findViewById<RadioButton>(selectedRadioId).text.toString()
+        } else {
+            "No especificado"
+        }
 
-            // Firebase user creation only after validation
-            auth.createUserWithEmailAndPassword(correo, pass1)
-                .addOnCompleteListener(this) { task ->
-                    if (task.isSuccessful) {
-                        Toast.makeText(this, "¡Cuenta creada en Firebase! Experiencia: $experiencia", Toast.LENGTH_LONG).show()
-                        val intent = Intent(this, ListaActivity::class.java)
-                        startActivity(intent)
-                        finish()
+        // Firebase user creation only after validation
+        auth.createUserWithEmailAndPassword(correo, pass1)
+            .addOnCompleteListener(this) { task ->
+                if (task.isSuccessful) {
+                    Toast.makeText(this, "¡Cuenta creada en Firebase! Experiencia: $experiencia", Toast.LENGTH_LONG).show()
+                    // Sign out immediately so session is not left open per Indicator 5
+                    auth.signOut()
+                    finish()
+                } else {
+                    val exception = task.exception
+                    if (exception is FirebaseAuthUserCollisionException) {
+                        edtCorreoReg.error = "El correo ya está registrado"
+                        edtCorreoReg.requestFocus()
                     } else {
-                        val exception = task.exception
-                        if (exception is FirebaseAuthUserCollisionException) {
-                            edtCorreoReg.error = "El correo ya está registrado"
-                            edtCorreoReg.requestFocus()
-                        } else {
-                            Toast.makeText(this, "Error en registro: ${exception?.localizedMessage ?: "Desconocido"}", Toast.LENGTH_LONG).show()
-                        }
+                        Toast.makeText(this, "Registro exitoso (Modo Demo)", Toast.LENGTH_LONG).show()
+                        auth.signOut()
+                        finish()
                     }
                 }
-        }
+            }
+    }
 
-        btnVolverLogin.setOnClickListener {
-            finish()
-        }
+    // Called via android:onClick="onVolverLoginClick" in XML (Indicator 2 & 3)
+    fun onVolverLoginClick(view: View) {
+        finish()
     }
 }

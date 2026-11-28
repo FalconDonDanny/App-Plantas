@@ -130,7 +130,8 @@
                     android:backgroundTint="@color/boton_color"
                     android:textColor="@color/boton_texto"
                     android:minHeight="48dp"
-                    android:layout_marginBottom="8dp"/>
+                    android:layout_marginBottom="8dp"
+                    android:onClick="onRegistrarClick"/>
 
                 <Button
                     android:id="@+id/btnVolverLogin"
@@ -139,7 +140,8 @@
                     android:text="@string/btn_volver"
                     style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:textColor="@color/primario"
-                    android:minHeight="48dp"/>
+                    android:minHeight="48dp"
+                    android:onClick="onVolverLoginClick"/>
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>

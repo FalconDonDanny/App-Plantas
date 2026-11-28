@@ -2,7 +2,7 @@ package com.example.plantacare
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -15,27 +15,7 @@ class ListaActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_lista)
 
-        val btnAgregarPlanta = findViewById<Button>(R.id.btnAgregarPlanta)
-        val btnIrIa = findViewById<Button>(R.id.btnIrIa)
-        val btnCerrarSesion = findViewById<Button>(R.id.btnCerrarSesion)
         val rcvPlantas = findViewById<RecyclerView>(R.id.rcvPlantas)
-
-        btnAgregarPlanta.setOnClickListener {
-            val intent = Intent(this, AgregarActivity::class.java)
-            startActivity(intent)
-        }
-
-        btnIrIa.setOnClickListener {
-            val intent = Intent(this, IaActivity::class.java)
-            startActivity(intent)
-        }
-
-        btnCerrarSesion.setOnClickListener {
-            FirebaseAuth.getInstance().signOut()
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
 
         // 5 coherent sample records following teacher's suggested model: nombre, especie, riegos
         val listaPlantas = mutableListOf(
@@ -61,5 +41,25 @@ class ListaActivity : AppCompatActivity() {
                 Toast.makeText(this, "¡Regado! Riegos totales de ${planta.nombre}: ${planta.riegos}", Toast.LENGTH_SHORT).show()
             }
         )
+    }
+
+    // Called via android:onClick="onAgregarPlantaClick" in XML (Indicator 2 & 3)
+    fun onAgregarPlantaClick(view: View) {
+        val intent = Intent(this, AgregarActivity::class.java)
+        startActivity(intent)
+    }
+
+    // Called via android:onClick="onIrIaClick" in XML (Indicator 2 & 3)
+    fun onIrIaClick(view: View) {
+        val intent = Intent(this, IaActivity::class.java)
+        startActivity(intent)
+    }
+
+    // Called via android:onClick="onCerrarSesionClick" in XML (Indicator 2, 3, 10)
+    fun onCerrarSesionClick(view: View) {
+        FirebaseAuth.getInstance().signOut()
+        val intent = Intent(this, LoginActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 }

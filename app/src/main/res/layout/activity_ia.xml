@@ -55,7 +55,8 @@
                         android:text="@string/btn_preguntar_ia"
                         android:backgroundTint="@color/boton_color"
                         android:textColor="@color/boton_texto"
-                        android:minHeight="48dp"/>
+                        android:minHeight="48dp"
+                        android:onClick="onPreguntarIaClick"/>
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -97,7 +98,8 @@
                         android:text="@string/btn_volver"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:textColor="@color/primario"
-                        android:minHeight="48dp"/>
+                        android:minHeight="48dp"
+                        android:onClick="onVolverListaIaClick"/>
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>

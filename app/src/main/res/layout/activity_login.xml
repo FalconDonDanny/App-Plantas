@@ -68,7 +68,8 @@
                     android:backgroundTint="@color/boton_color"
                     android:textColor="@color/boton_texto"
                     android:minHeight="48dp"
-                    android:layout_marginBottom="12dp"/>
+                    android:layout_marginBottom="12dp"
+                    android:onClick="onIngresarClick"/>
 
                 <Button
                     android:id="@+id/btnIrRegistro"
@@ -77,7 +78,8 @@
                     android:text="@string/btn_ir_registro"
                     style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:textColor="@color/primario"
-                    android:minHeight="48dp"/>
+                    android:minHeight="48dp"
+                    android:onClick="onIrRegistroClick"/>
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
