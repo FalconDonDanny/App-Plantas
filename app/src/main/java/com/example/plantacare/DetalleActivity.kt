@@ -2,6 +2,7 @@ package com.example.plantacare
 
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
@@ -11,10 +12,19 @@ class DetalleActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detalle)
 
+        val txtDetalleNombre = findViewById<TextView>(R.id.txtDetalleNombre)
+        val txtDetalleInfo = findViewById<TextView>(R.id.txtDetalleInfo)
         val btnMarcar = findViewById<Button>(R.id.btnMarcar)
         val btnEditar = findViewById<Button>(R.id.btnEditar)
         val btnEliminar = findViewById<Button>(R.id.btnEliminar)
         val btnVolverLista = findViewById<Button>(R.id.btnVolverLista)
+
+        // Get plant data passed from ListaActivity via Intent
+        val nombre = intent.getStringExtra("NOMBRE_PLANTA") ?: "Monstera Deliciosa"
+        val desc = intent.getStringExtra("DESC_PLANTA") ?: "Planta tropical de interior. Requiere luz brillante indirecta."
+
+        txtDetalleNombre.text = nombre
+        txtDetalleInfo.text = desc
 
         btnMarcar.setOnClickListener {
             Toast.makeText(this, "¡Planta marcada como regada hoy!", Toast.LENGTH_SHORT).show()

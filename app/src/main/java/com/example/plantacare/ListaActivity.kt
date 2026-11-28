@@ -28,13 +28,28 @@ class ListaActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        val detalleClickListener = android.view.View.OnClickListener {
-            val intent = Intent(this, DetalleActivity::class.java)
+        cardPlanta1.setOnClickListener {
+            val intent = Intent(this, DetalleActivity::class.java).apply {
+                putExtra("NOMBRE_PLANTA", "Monstera Deliciosa")
+                putExtra("DESC_PLANTA", "Riego cada 7 días. Luz indirecta. Planta tropical de interior. Requiere luz brillante indirecta y riego moderado cuando la capa superior de tierra esté seca.")
+            }
             startActivity(intent)
         }
 
-        cardPlanta1.setOnClickListener(detalleClickListener)
-        cardPlanta2.setOnClickListener(detalleClickListener)
-        cardPlanta3.setOnClickListener(detalleClickListener)
+        cardPlanta2.setOnClickListener {
+            val intent = Intent(this, DetalleActivity::class.java).apply {
+                putExtra("NOMBRE_PLANTA", "Suculenta Echeveria")
+                putExtra("DESC_PLANTA", "Riego cada 14 días. Sol directo. Planta suculenta de bajo mantenimiento que almacena agua en sus hojas y resiste sequías.")
+            }
+            startActivity(intent)
+        }
+
+        cardPlanta3.setOnClickListener {
+            val intent = Intent(this, DetalleActivity::class.java).apply {
+                putExtra("NOMBRE_PLANTA", "Helecho de Boston")
+                putExtra("DESC_PLANTA", "Riego cada 3 días. Humedad alta. Requiere ambientes húmedos y sombra parcial para un crecimiento óptimo y frondoso.")
+            }
+            startActivity(intent)
+        }
     }
 }
