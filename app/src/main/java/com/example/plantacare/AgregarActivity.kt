@@ -1,9 +1,7 @@
 package com.example.plantacare
 
 import android.os.Bundle
-import android.widget.Button
-import android.widget.EditText
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 
 class AgregarActivity : AppCompatActivity() {
@@ -12,11 +10,18 @@ class AgregarActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_agregar)
 
+        val spnTipoPlanta = findViewById<Spinner>(R.id.spnTipoPlanta)
         val edtNombrePlanta = findViewById<EditText>(R.id.edtNombrePlanta)
         val edtFrecuenciaRiego = findViewById<EditText>(R.id.edtFrecuenciaRiego)
         val edtUbicacion = findViewById<EditText>(R.id.edtUbicacion)
         val btnGuardarPlanta = findViewById<Button>(R.id.btnGuardarPlanta)
         val btnCancelarAgregar = findViewById<Button>(R.id.btnCancelarAgregar)
+
+        // Populate Spinner
+        val categorias = arrayOf("Interior", "Exterior", "Suculenta", "Frutal")
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, categorias)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spnTipoPlanta.adapter = adapter
 
         // Fabricated sample data
         edtNombrePlanta.setText("Ficus Lyrata")
@@ -27,13 +32,21 @@ class AgregarActivity : AppCompatActivity() {
             val nombre = edtNombrePlanta.text.toString().trim()
             val frecuencia = edtFrecuenciaRiego.text.toString().trim()
             val ubicacion = edtUbicacion.text.toString().trim()
+            val categoriaSeleccionada = spnTipoPlanta.selectedItem.toString()
 
-            if (nombre.isNotEmpty() && frecuencia.isNotEmpty() && ubicacion.isNotEmpty()) {
-                Toast.makeText(this, "Planta guardada exitosamente", Toast.LENGTH_SHORT).show()
-                finish()
-            } else {
-                Toast.makeText(this, "Complete todos los campos del formulario", Toast.LENGTH_SHORT).show()
+            if (nombre.isEmpty()) {
+                edtNombrePlanta.error = "El nombre no puede estar vacío"
+                edtNombrePlanta.requestFocus()
+                return@setOnClickListener
             }
+
+            if (frecuencia.isEmpty() || ubicacion.isEmpty()) {
+                Toast.makeText(this, "Complete todos los campos del formulario", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            Toast.makeText(this, "Opción Spinner: $categoriaSeleccionada | Buscado/Guardado: $nombre", Toast.LENGTH_LONG).show()
+            finish()
         }
 
         btnCancelarAgregar.setOnClickListener {

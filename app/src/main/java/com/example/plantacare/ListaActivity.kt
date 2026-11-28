@@ -4,7 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
-import androidx.cardview.widget.CardView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 
 class ListaActivity : AppCompatActivity() {
 
@@ -14,9 +16,8 @@ class ListaActivity : AppCompatActivity() {
 
         val btnAgregarPlanta = findViewById<Button>(R.id.btnAgregarPlanta)
         val btnIrIa = findViewById<Button>(R.id.btnIrIa)
-        val cardPlanta1 = findViewById<CardView>(R.id.cardPlanta1)
-        val cardPlanta2 = findViewById<CardView>(R.id.cardPlanta2)
-        val cardPlanta3 = findViewById<CardView>(R.id.cardPlanta3)
+        val btnCerrarSesion = findViewById<Button>(R.id.btnCerrarSesion)
+        val rcvPlantas = findViewById<RecyclerView>(R.id.rcvPlantas)
 
         btnAgregarPlanta.setOnClickListener {
             val intent = Intent(this, AgregarActivity::class.java)
@@ -28,26 +29,27 @@ class ListaActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        cardPlanta1.setOnClickListener {
-            val intent = Intent(this, DetalleActivity::class.java).apply {
-                putExtra("NOMBRE_PLANTA", "Monstera Deliciosa")
-                putExtra("DESC_PLANTA", "Riego cada 7 días. Luz indirecta. Planta tropical de interior. Requiere luz brillante indirecta y riego moderado cuando la capa superior de tierra esté seca.")
-            }
+        // Close session with X button
+        btnCerrarSesion.setOnClickListener {
+            FirebaseAuth.getInstance().signOut()
+            val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
+            finish()
         }
 
-        cardPlanta2.setOnClickListener {
-            val intent = Intent(this, DetalleActivity::class.java).apply {
-                putExtra("NOMBRE_PLANTA", "Suculenta Echeveria")
-                putExtra("DESC_PLANTA", "Riego cada 14 días. Sol directo. Planta suculenta de bajo mantenimiento que almacena agua en sus hojas y resiste sequías.")
-            }
-            startActivity(intent)
-        }
+        // Dynamic list created via Data Class, Adapter and RecyclerView
+        val listaPlantas = listOf(
+            Planta("Monstera Deliciosa", "Riego cada 7 días. Luz indirecta.", "Cada 7 días"),
+            Planta("Suculenta Echeveria", "Riego cada 14 días. Sol directo.", "Cada 14 días"),
+            Planta("Helecho de Boston", "Riego cada 3 días. Humedad alta.", "Cada 3 días"),
+            Planta("Ficus Lyrata", "Riego cada 10 días. Ubicación luminosa.", "Cada 10 días")
+        )
 
-        cardPlanta3.setOnClickListener {
+        rcvPlantas.layoutManager = LinearLayoutManager(this)
+        rcvPlantas.adapter = PlantaAdapter(listaPlantas) { planta ->
             val intent = Intent(this, DetalleActivity::class.java).apply {
-                putExtra("NOMBRE_PLANTA", "Helecho de Boston")
-                putExtra("DESC_PLANTA", "Riego cada 3 días. Humedad alta. Requiere ambientes húmedos y sombra parcial para un crecimiento óptimo y frondoso.")
+                putExtra("NOMBRE_PLANTA", planta.nombre)
+                putExtra("DESC_PLANTA", "${planta.descripcion} Riego recomendado: ${planta.riego}")
             }
             startActivity(intent)
         }

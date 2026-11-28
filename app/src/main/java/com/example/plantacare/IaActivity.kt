@@ -1,5 +1,6 @@
 package com.example.plantacare
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -23,12 +24,14 @@ class IaActivity : AppCompatActivity() {
 
         btnPreguntarIa.setOnClickListener {
             val pregunta = edtConsultaIa.text.toString().trim()
-            if (pregunta.isNotEmpty()) {
-                txtRespuesta.text = "Consejo IA: Las puntas marrones en la Monstera suelen deberse a falta de humedad ambiental o exceso de riego. Te recomiendo pulverizar agua en sus hojas cada 2 días y verificar que el drenaje de la maceta no esté obstruido."
-                Toast.makeText(this, "Respuesta generada con éxito", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(this, "Por favor ingrese una consulta", Toast.LENGTH_SHORT).show()
+            if (pregunta.isEmpty()) {
+                edtConsultaIa.error = "La consulta no puede estar vacía"
+                edtConsultaIa.requestFocus()
+                return@setOnClickListener
             }
+
+            txtRespuesta.text = "Consejo IA: Las puntas marrones en la Monstera suelen deberse a falta de humedad ambiental o exceso de riego. Te recomiendo pulverizar agua en sus hojas cada 2 días."
+            Toast.makeText(this, "Respuesta generada con éxito", Toast.LENGTH_SHORT).show()
         }
 
         btnVolverListaIa.setOnClickListener {

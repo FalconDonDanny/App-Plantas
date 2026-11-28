@@ -26,6 +26,7 @@
     <string name="list_title">Mis Plantas</string>
     <string name="btn_agregar_planta">Agregar</string>
     <string name="btn_ir_ia">Asistente IA</string>
+    <string name="btn_cerrar_sesion">X</string>
     <string name="planta_1_nombre">Monstera Deliciosa</string>
     <string name="planta_1_desc">Riego cada 7 días. Luz indirecta.</string>
     <string name="planta_2_nombre">Suculenta Echeveria</string>
@@ -39,6 +40,7 @@
     <string name="hint_frecuencia_riego">Frecuencia de riego (ej. Cada 7 días)</string>
     <string name="hint_ubicacion">Ubicación (ej. Sala, Balcón)</string>
     <string name="btn_guardar_planta">Guardar Planta</string>
+    <string name="categoria_planta_label">Categoría de planta:</string>
 
     <!-- Detail Screen -->
     <string name="detail_title">Detalle de Planta</string>
