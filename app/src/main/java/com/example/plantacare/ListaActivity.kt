@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.QuerySnapshot
 
 class ListaActivity : AppCompatActivity() {
@@ -42,6 +43,7 @@ class ListaActivity : AppCompatActivity() {
             onIncrement = { planta, _ ->
                 val uid = auth.currentUser?.uid ?: ""
                 if (uid.isNotEmpty() && planta.id.isNotEmpty()) {
+                    // Update number in Firestore using update("riegos", value) on document id
                     db.collection("usuarios").document(uid).collection("plantas")
                         .document(planta.id)
                         .update("riegos", planta.riegos)
@@ -62,7 +64,9 @@ class ListaActivity : AppCompatActivity() {
     private fun cargarPlantasDesdeFirestore() {
         val uid = auth.currentUser?.uid ?: return
 
+        // Read in onResume with get() and orderBy by main text field ("nombre")
         db.collection("usuarios").document(uid).collection("plantas")
+            .orderBy("nombre", Query.Direction.ASCENDING)
             .get()
             .addOnSuccessListener { result: QuerySnapshot ->
                 listaPlantas.clear()
@@ -74,37 +78,11 @@ class ListaActivity : AppCompatActivity() {
                     val planta = Planta(id, nombre, especie, riegos)
                     listaPlantas.add(planta)
                 }
-
-                if (listaPlantas.isEmpty()) {
-                    seedDefaultPlantas(uid)
-                } else {
-                    plantaAdapter.notifyDataSetChanged()
-                }
+                plantaAdapter.notifyDataSetChanged()
             }
             .addOnFailureListener {
                 Toast.makeText(this, "Error cargando desde Firestore", Toast.LENGTH_SHORT).show()
             }
-    }
-
-    private fun seedDefaultPlantas(uid: String) {
-        val defaults = listOf(
-            Planta("", "Monstera Deliciosa", "Monstera deliciosa", 3),
-            Planta("", "Suculenta Echeveria", "Echeveria elegans", 1),
-            Planta("", "Helecho de Boston", "Nephrolepis exaltata", 5),
-            Planta("", "Ficus Lyrata", "Ficus lyrata", 2),
-            Planta("", "Cactus San Pedro", "Echinopsis pachanoi", 0)
-        )
-
-        val collectionRef = db.collection("usuarios").document(uid).collection("plantas")
-        for (p in defaults) {
-            collectionRef.add(hashMapOf(
-                "nombre" to p.nombre,
-                "especie" to p.especie,
-                "riegos" to p.riegos
-            ))
-        }
-
-        rcvPlantas.postDelayed({ cargarPlantasDesdeFirestore() }, 1000)
     }
 
     fun onAgregarPlantaClick(view: View) {
