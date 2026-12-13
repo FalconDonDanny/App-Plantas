@@ -4,11 +4,13 @@ import android.os.Bundle
 import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
 class AgregarActivity : AppCompatActivity() {
 
     private lateinit var db: FirebaseFirestore
+    private lateinit var auth: FirebaseAuth
     private lateinit var spnTipoPlanta: Spinner
     private lateinit var edtNombrePlanta: EditText
     private lateinit var edtFrecuenciaRiego: EditText
@@ -19,6 +21,7 @@ class AgregarActivity : AppCompatActivity() {
         setContentView(R.layout.activity_agregar)
 
         db = FirebaseFirestore.getInstance()
+        auth = FirebaseAuth.getInstance()
         spnTipoPlanta = findViewById(R.id.spnTipoPlanta)
         edtNombrePlanta = findViewById(R.id.edtNombrePlanta)
         edtFrecuenciaRiego = findViewById(R.id.edtFrecuenciaRiego)
@@ -54,21 +57,23 @@ class AgregarActivity : AppCompatActivity() {
             return
         }
 
-        // Save new plant directly to Cloud Firestore
+        val uid = auth.currentUser?.uid ?: return
+
+        // Save new plant in user-scoped subcollection: usuarios / {uid} / plantas / {id}
         val nuevaPlanta = hashMapOf(
             "nombre" to nombre,
             "especie" to "$categoriaSeleccionada - $ubicacion ($frecuencia)",
             "riegos" to 0
         )
 
-        db.collection("plantas")
+        db.collection("usuarios").document(uid).collection("plantas")
             .add(nuevaPlanta)
             .addOnSuccessListener {
                 Toast.makeText(this, "¡Planta guardada en Firestore! Opción: $categoriaSeleccionada", Toast.LENGTH_LONG).show()
                 finish()
             }
             .addOnFailureListener {
-                Toast.makeText(this, "Guardado en modo local (Error Firestore)", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Error guardando en Firestore", Toast.LENGTH_SHORT).show()
                 finish()
             }
     }
