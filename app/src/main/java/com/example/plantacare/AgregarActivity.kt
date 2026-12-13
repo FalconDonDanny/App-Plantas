@@ -11,10 +11,9 @@ class AgregarActivity : AppCompatActivity() {
 
     private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
-    private lateinit var spnTipoPlanta: Spinner
     private lateinit var edtNombrePlanta: EditText
-    private lateinit var edtFrecuenciaRiego: EditText
-    private lateinit var edtUbicacion: EditText
+    private lateinit var edtEspeciePlanta: EditText
+    private lateinit var edtRiegosPlanta: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,59 +21,61 @@ class AgregarActivity : AppCompatActivity() {
 
         db = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
-        spnTipoPlanta = findViewById(R.id.spnTipoPlanta)
         edtNombrePlanta = findViewById(R.id.edtNombrePlanta)
-        edtFrecuenciaRiego = findViewById(R.id.edtFrecuenciaRiego)
-        edtUbicacion = findViewById(R.id.edtUbicacion)
-
-        // Populate Spinner
-        val categorias = arrayOf("Interior", "Exterior", "Suculenta", "Frutal")
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, categorias)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spnTipoPlanta.adapter = adapter
+        edtEspeciePlanta = findViewById(R.id.edtEspeciePlanta)
+        edtRiegosPlanta = findViewById(R.id.edtRiegosPlanta)
 
         // Fabricated sample data
         edtNombrePlanta.setText("Palmera Areca")
-        edtFrecuenciaRiego.setText("Cada 5 días")
-        edtUbicacion.setText("Terraza")
+        edtEspeciePlanta.setText("Dypsis lutescens")
+        edtRiegosPlanta.setText("2")
     }
 
     // Called via android:onClick="onGuardarPlantaClick" in XML
     fun onGuardarPlantaClick(view: View) {
         val nombre = edtNombrePlanta.text.toString().trim()
-        val frecuencia = edtFrecuenciaRiego.text.toString().trim()
-        val ubicacion = edtUbicacion.text.toString().trim()
-        val categoriaSeleccionada = spnTipoPlanta.selectedItem.toString()
+        val especie = edtEspeciePlanta.text.toString().trim()
+        val riegosStr = edtRiegosPlanta.text.toString().trim()
 
+        // Validations with .error, requestFocus() and return
         if (nombre.isEmpty()) {
             edtNombrePlanta.error = "El nombre no puede estar vacío"
             edtNombrePlanta.requestFocus()
             return
         }
 
-        if (frecuencia.isEmpty() || ubicacion.isEmpty()) {
-            Toast.makeText(this, "Complete todos los campos del formulario", Toast.LENGTH_SHORT).show()
+        if (especie.isEmpty()) {
+            edtEspeciePlanta.error = "La especie no puede estar vacía"
+            edtEspeciePlanta.requestFocus()
+            return
+        }
+
+        val riegos = riegosStr.toIntOrNull()
+        if (riegos == null) {
+            edtRiegosPlanta.error = "Ingrese un número válido de riegos"
+            edtRiegosPlanta.requestFocus()
             return
         }
 
         val uid = auth.currentUser?.uid ?: return
 
-        // Save new plant in user-scoped subcollection: usuarios / {uid} / plantas / {id}
+        // Save new plant in Firestore: usuarios / {uid} / plantas / {id}
         val nuevaPlanta = hashMapOf(
             "nombre" to nombre,
-            "especie" to "$categoriaSeleccionada - $ubicacion ($frecuencia)",
-            "riegos" to 0
+            "especie" to especie,
+            "riegos" to riegos
         )
 
         db.collection("usuarios").document(uid).collection("plantas")
             .add(nuevaPlanta)
-            .addOnSuccessListener {
-                Toast.makeText(this, "¡Planta guardada en Firestore! Opción: $categoriaSeleccionada", Toast.LENGTH_LONG).show()
-                finish()
-            }
-            .addOnFailureListener {
-                Toast.makeText(this, "Error guardando en Firestore", Toast.LENGTH_SHORT).show()
-                finish()
+            .addOnCompleteListener(this) { task ->
+                if (task.isSuccessful) {
+                    Toast.makeText(this, "¡Planta agregada exitosamente!", Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(this, "Error al guardar: ${task.exception?.localizedMessage ?: "Desconocido"}", Toast.LENGTH_LONG).show()
+                    // Form remains open per instruction if failed
+                }
             }
     }
 

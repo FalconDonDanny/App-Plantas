@@ -37,20 +37,6 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/categoria_planta_label"
-                        android:textColor="@color/texto_primario"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="8dp"/>
-
-                    <Spinner
-                        android:id="@+id/spnTipoPlanta"
-                        android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:layout_marginBottom="16dp"/>
-
                     <EditText
                         android:id="@+id/edtNombrePlanta"
                         android:layout_width="match_parent"
@@ -62,24 +48,24 @@
                         android:autofillHints="name" />
 
                     <EditText
-                        android:id="@+id/edtFrecuenciaRiego"
+                        android:id="@+id/edtEspeciePlanta"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/hint_frecuencia_riego"
+                        android:hint="Especie de la planta"
                         android:inputType="text"
                         android:minHeight="48dp"
                         android:layout_marginBottom="16dp"
                         android:autofillHints="none" />
 
                     <EditText
-                        android:id="@+id/edtUbicacion"
+                        android:id="@+id/edtRiegosPlanta"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/hint_ubicacion"
-                        android:inputType="text"
+                        android:hint="Número inicial de riegos (ej. 2)"
+                        android:inputType="number"
                         android:minHeight="48dp"
                         android:layout_marginBottom="24dp"
-                        android:autofillHints="postalAddress" />
+                        android:autofillHints="none" />
 
                     <Button
                         android:id="@+id/btnGuardarPlanta"
