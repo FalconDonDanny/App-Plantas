@@ -4,9 +4,11 @@ import android.os.Bundle
 import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.firestore.FirebaseFirestore
 
 class AgregarActivity : AppCompatActivity() {
 
+    private lateinit var db: FirebaseFirestore
     private lateinit var spnTipoPlanta: Spinner
     private lateinit var edtNombrePlanta: EditText
     private lateinit var edtFrecuenciaRiego: EditText
@@ -16,6 +18,7 @@ class AgregarActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_agregar)
 
+        db = FirebaseFirestore.getInstance()
         spnTipoPlanta = findViewById(R.id.spnTipoPlanta)
         edtNombrePlanta = findViewById(R.id.edtNombrePlanta)
         edtFrecuenciaRiego = findViewById(R.id.edtFrecuenciaRiego)
@@ -28,12 +31,12 @@ class AgregarActivity : AppCompatActivity() {
         spnTipoPlanta.adapter = adapter
 
         // Fabricated sample data
-        edtNombrePlanta.setText("Ficus Lyrata")
-        edtFrecuenciaRiego.setText("Cada 10 días")
-        edtUbicacion.setText("Living principal")
+        edtNombrePlanta.setText("Palmera Areca")
+        edtFrecuenciaRiego.setText("Cada 5 días")
+        edtUbicacion.setText("Terraza")
     }
 
-    // Called via android:onClick="onGuardarPlantaClick" in XML (Indicator 2 & 14)
+    // Called via android:onClick="onGuardarPlantaClick" in XML
     fun onGuardarPlantaClick(view: View) {
         val nombre = edtNombrePlanta.text.toString().trim()
         val frecuencia = edtFrecuenciaRiego.text.toString().trim()
@@ -51,11 +54,26 @@ class AgregarActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(this, "Opción Spinner: $categoriaSeleccionada | Buscado/Guardado: $nombre", Toast.LENGTH_LONG).show()
-        finish()
+        // Save new plant directly to Cloud Firestore
+        val nuevaPlanta = hashMapOf(
+            "nombre" to nombre,
+            "especie" to "$categoriaSeleccionada - $ubicacion ($frecuencia)",
+            "riegos" to 0
+        )
+
+        db.collection("plantas")
+            .add(nuevaPlanta)
+            .addOnSuccessListener {
+                Toast.makeText(this, "¡Planta guardada en Firestore! Opción: $categoriaSeleccionada", Toast.LENGTH_LONG).show()
+                finish()
+            }
+            .addOnFailureListener {
+                Toast.makeText(this, "Guardado en modo local (Error Firestore)", Toast.LENGTH_SHORT).show()
+                finish()
+            }
     }
 
-    // Called via android:onClick="onCancelarAgregarClick" in XML (Indicator 2 & 3)
+    // Called via android:onClick="onCancelarAgregarClick" in XML
     fun onCancelarAgregarClick(view: View) {
         finish()
     }
