@@ -23,7 +23,7 @@ class IaActivity : AppCompatActivity() {
         edtConsultaIa.setText("¿Por qué las hojas de mi Monstera tienen puntas marrones?")
     }
 
-    // Called via android:onClick="onPreguntarIaClick" in XML (Indicator 2 & 14)
+    // Called via android:onClick="onPreguntarIaClick" in XML
     fun onPreguntarIaClick(view: View) {
         val pregunta = edtConsultaIa.text.toString().trim()
         if (pregunta.isEmpty()) {
@@ -36,7 +36,7 @@ class IaActivity : AppCompatActivity() {
         Toast.makeText(this, "Respuesta generada con éxito", Toast.LENGTH_SHORT).show()
     }
 
-    // Called via android:onClick="onVolverListaIaClick" in XML (Indicator 2 & 3)
+    // Called via android:onClick="onVolverListaIaClick" in XML
     fun onVolverListaIaClick(view: View) {
         finish()
     }
