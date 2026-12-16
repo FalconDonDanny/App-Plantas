@@ -31,11 +31,11 @@ class RegistroActivity : AppCompatActivity() {
         val radPrincipiante = findViewById<RadioButton>(R.id.radPrincipiante)
         chkTerminos = findViewById(R.id.chkTerminos)
 
-        // Fabricated sample data
+        // Simple sample data (6 digits minimum for Firebase Auth)
         edtNombre.setText("Javiera Plant Lover")
         edtCorreoReg.setText("javiera_demo@plantacare.com")
-        edtPasswordReg.setText("Plantas2024*")
-        edtConfirmPassword.setText("Plantas2024*")
+        edtPasswordReg.setText("123456")
+        edtConfirmPassword.setText("123456")
         radPrincipiante.isChecked = true
         chkTerminos.isChecked = true
     }

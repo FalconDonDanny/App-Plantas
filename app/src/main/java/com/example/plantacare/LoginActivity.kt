@@ -35,9 +35,9 @@ class LoginActivity : AppCompatActivity() {
         edtCorreo = findViewById(R.id.edtCorreo)
         edtPassword = findViewById(R.id.edtPassword)
 
-        // Fabricated sample data
+        // Simple sample data (6 digits minimum for Firebase Auth)
         edtCorreo.setText("botanico_demo@plantacare.com")
-        edtPassword.setText("PlantaSecure2024*")
+        edtPassword.setText("123456")
     }
 
     // Called via android:onClick="onIngresarClick" in XML (Indicator 2, 7, 8, 9)
