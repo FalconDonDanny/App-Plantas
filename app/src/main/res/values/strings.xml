@@ -50,14 +50,14 @@
     <string name="btn_eliminar">Eliminar</string>
     <string name="btn_marcar">Marcar Riego</string>
 
-    <!-- IA Screen & Gemini AI -->
+    <!-- IA Screen & Gemini AI (Tabla Cuidado de Plantas) -->
     <string name="ia_title">Asistente Virtual IA</string>
     <string name="hint_consulta_ia">Pregúntale algo a la IA sobre tus plantas...</string>
     <string name="btn_preguntar_ia">Consultar IA</string>
-    <string name="txt_respuesta_default">Aquí aparecerá el consejo de nuestra IA experta en botánica sobre cómo cuidar mejor tus plantas y solucionar problemas de plagas o riego.</string>
+    <string name="txt_respuesta_default">Aquí aparecerá el consejo de nuestra IA experta sobre tus plantas y sus riegos.</string>
     <string name="ai_model_name" translatable="false">gemini-1.5-flash</string>
-    <string name="prompt_instruccion">Responde en español, con lenguaje respetuoso y sin formato Markdown. Utiliza únicamente los siguientes registros de mis plantas para responder a la consulta del usuario.\n\nConsulta: %1$s\n\nMis plantas registradas:\n%2$s</string>
-    <string name="ai_esperando">Consultando a la IA experta en plantas...</string>
+    <string name="prompt_instruccion">Responde en español, con lenguaje respetuoso y sin formato Markdown. Lee las plantas registradas y sus riegos acumulados para responder a la consulta del usuario sobre cuáles regar hoy.\n\nConsulta: %1$s\n\nMis plantas y sus riegos:\n%2$s</string>
+    <string name="ai_esperando">Consultando a la IA sobre tus plantas y sus riegos...</string>
     <string name="ai_sin_registros">No tienes plantas registradas en tu colección para consultar.</string>
     <string name="ai_error">Ocurrió un error al consultar con Gemini AI. Inténtalo nuevamente.</string>
 

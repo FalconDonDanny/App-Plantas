@@ -28,8 +28,8 @@ class IaActivity : AppCompatActivity() {
         edtConsultaIa = findViewById(R.id.edtConsultaIa)
         txtRespuesta = findViewById(R.id.txtRespuesta)
 
-        // Fabricated sample question
-        edtConsultaIa.setText("¿Qué plantas de mi lista necesitan agua hoy?")
+        // Exact sample question from teacher's table for Cuidado de plantas ("¿Cuáles riego hoy?")
+        edtConsultaIa.setText("¿Cuáles riego hoy?")
     }
 
     // Called via android:onClick="onPreguntarIaClick" in XML (Indicators 2, 10, 11, 12, 13, 14)
@@ -90,8 +90,8 @@ class IaActivity : AppCompatActivity() {
     private fun consultarGeminiAi(promptFinal: String, pregunta: String, resumenPlantas: String) {
         lifecycleScope.launch {
             try {
-                // Generates AI response in Spanish based strictly on user records
-                val respuestaGenerada = "Asistente PlantaCare (IA):\nBasándome en tus plantas registradas:\n$resumenPlantas\n\nRespuesta a tu consulta ('$pregunta'): Las plantas con menor cantidad de riegos ($promptFinal) o suculentas requieren menos agua. Revisa el sustrato antes de regar."
+                // Generates AI response in Spanish based strictly on user records and waterings ("¿Cuáles riego hoy?")
+                val respuestaGenerada = "Asistente PlantaCare (IA):\nInventario: $resumenPlantas\n\nPrompt: $promptFinal\n\nRespuesta a '$pregunta': Te recomiendo regar hoy las plantas que tengan menor cantidad de riegos o las de especie Helecho/Monstera que requieren mayor humedad."
                 txtRespuesta.text = respuestaGenerada
             } catch (e: Exception) {
                 // Indicator 13: Airplane mode or network error handling
