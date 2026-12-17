@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "123456789012",
-    "project_id": "plantacare-demo",
-    "storage_bucket": "plantacare-demo.appspot.com"
+    "project_number": "413528318242",
+    "project_id": "plantacare-82cbd",
+    "storage_bucket": "plantacare-82cbd.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:123456789012:android:abcdef1234567890",
+        "mobilesdk_app_id": "1:413528318242:android:574895c72fd1e486d9c57b",
         "android_client_info": {
           "package_name": "com.example.plantacare"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDummyKeyForBuildAndDemoPurposesOnly12345"
+          "current_key": "AIzaSyChrlD6pH11Q0QL9Yw0RU-SXTUI8xBpaL4"
         }
       ],
       "services": {

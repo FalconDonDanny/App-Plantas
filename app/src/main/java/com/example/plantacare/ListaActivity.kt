@@ -40,18 +40,23 @@ class ListaActivity : AppCompatActivity() {
                 }
                 startActivity(intent)
             },
-            onIncrement = { planta, _ ->
-                val uid = auth.currentUser?.uid ?: ""
-                if (uid.isNotEmpty() && planta.id.isNotEmpty()) {
-                    // Update number in Firestore using update("riegos", value) on document id
+            onIncrement = { planta, position ->
+                val uid = auth.currentUser?.uid ?: return@PlantaAdapter
+                if (planta.id.isNotEmpty()) {
+                    val nuevosRiegos = planta.riegos + 1
                     db.collection("usuarios").document(uid).collection("plantas")
                         .document(planta.id)
-                        .update("riegos", planta.riegos)
+                        .update("riegos", nuevosRiegos)
                         .addOnSuccessListener {
-                            Toast.makeText(this, "¡Regado! Riegos de ${planta.nombre}: ${planta.riegos}", Toast.LENGTH_SHORT).show()
+                            planta.riegos = nuevosRiegos
+                            plantaAdapter.notifyItemChanged(position)
+                            Toast.makeText(this, "¡Regado! Riegos de ${planta.nombre}: $nuevosRiegos", Toast.LENGTH_SHORT).show()
+                        }
+                        .addOnFailureListener {
+                            Toast.makeText(this, "Error al actualizar riego en Firestore", Toast.LENGTH_SHORT).show()
                         }
                 }
-            }
+            },
         )
         rcvPlantas.adapter = plantaAdapter
     }
@@ -62,7 +67,12 @@ class ListaActivity : AppCompatActivity() {
     }
 
     private fun cargarPlantasDesdeFirestore() {
-        val uid = auth.currentUser?.uid ?: return
+        val uid = auth.currentUser?.uid
+        if (uid == null) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+            return
+        }
 
         // Read in onResume with get() and orderBy by main text field ("nombre")
         db.collection("usuarios").document(uid).collection("plantas")
@@ -74,9 +84,8 @@ class ListaActivity : AppCompatActivity() {
                     val id = document.id
                     val nombre = document.getString("nombre") ?: ""
                     val especie = document.getString("especie") ?: ""
-                    val riegos = document.getLong("riegos")?.toInt() ?: 0
-                    val planta = Planta(id, nombre, especie, riegos)
-                    listaPlantas.add(planta)
+                    val riegos = (document.getLong("riegos") ?: 0L).toInt()
+                    listaPlantas.add(Planta(id, nombre, especie, riegos))
                 }
                 plantaAdapter.notifyDataSetChanged()
             }
@@ -86,19 +95,16 @@ class ListaActivity : AppCompatActivity() {
     }
 
     fun onAgregarPlantaClick(view: View) {
-        val intent = Intent(this, AgregarActivity::class.java)
-        startActivity(intent)
+        startActivity(Intent(this, AgregarActivity::class.java))
     }
 
     fun onIrIaClick(view: View) {
-        val intent = Intent(this, IaActivity::class.java)
-        startActivity(intent)
+        startActivity(Intent(this, IaActivity::class.java))
     }
 
     fun onCerrarSesionClick(view: View) {
         auth.signOut()
-        val intent = Intent(this, LoginActivity::class.java)
-        startActivity(intent)
+        startActivity(Intent(this, LoginActivity::class.java))
         finish()
     }
 }

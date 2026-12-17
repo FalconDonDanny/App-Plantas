@@ -50,7 +50,7 @@
                 android:id="@+id/btnIncrementarRiego"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="+1 Riego"
+                android:text="@string/btn_incrementar_riego"
                 android:backgroundTint="@color/boton_color"
                 android:textColor="@color/boton_texto"
                 android:minHeight="36dp"

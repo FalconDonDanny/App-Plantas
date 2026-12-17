@@ -9,9 +9,9 @@
               <option name="connection">
                 <ConnectionSetting>
                   <option name="appId" value="com.example.plantacare" />
-                  <option name="mobileSdkAppId" value="1:123456789012:android:abcdef1234567890" />
-                  <option name="projectId" value="plantacare-demo" />
-                  <option name="projectNumber" value="123456789012" />
+                  <option name="mobileSdkAppId" value="1:413528318242:android:574895c72fd1e486d9c57b" />
+                  <option name="projectId" value="plantacare-82cbd" />
+                  <option name="projectNumber" value="413528318242" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

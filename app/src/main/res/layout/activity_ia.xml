@@ -76,7 +76,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Respuesta de la IA:"
+                        android:text="@string/ia_respuesta_titulo"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:textColor="@color/texto_primario"

@@ -47,10 +47,11 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.0")
     implementation("androidx.fragment:fragment-ktx:1.8.0")
 
-    // Firebase BoM 33.7.0, Auth & Firestore
-    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    // Firebase BoM 34.12.0, Auth, Firestore & Firebase AI
+    implementation(platform("com.google.firebase:firebase-bom:34.12.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.firebase:firebase-ai")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
